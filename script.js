@@ -1,38 +1,72 @@
 "use strict";
 
+const REPOS = [
+    { owner: "Luigi2103", name: "Connect-Four", elementId: "stats-LSO" },
+    { owner: "Luigi2103", name: "Project-Bugboard26", elementId: "stats-ingsw" },
+    { owner: "Luigi2103", name: "ENIGMA", elementId: "stats-Gemini_Game" },
+    { owner: "GDom3", name: "ProgettoGagliottiDifferente", elementId: "stats-oo" },
+    { owner: "Luigi2103", name: "LASD", elementId: "stats-lasd" }
+];
 
-
+const CACHE_TTL_MS = 3600000;
 
 const init = () => {
-    const observerOptions = { threshold: 0.1 };
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = "1";
-                entry.target.style.transform = "translateY(0)";
-            }
-        });
-    }, observerOptions);
+    setupSectionReveal();
+    REPOS.forEach(({ owner, name, elementId }) => {
+        fetchGitHubStats(owner, name, elementId);
+    });
+};
 
-    document.querySelectorAll('section').forEach(section => {
-        section.style.opacity = "0";
-        section.style.transform = "translateY(30px)";
-        section.style.transition = "all 0.8s cubic-bezier(0.2, 1, 0.3, 1)";
+function setupSectionReveal() {
+    const sections = document.querySelectorAll("section");
+    if (!("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.08 }
+    );
+
+    sections.forEach((section) => {
+        section.classList.add("reveal");
         observer.observe(section);
     });
-
-    fetchGitHubStats('Luigi2103', 'Project-Bugboard26', 'stats-ingsw');
-    fetchGitHubStats('Luigi2103', 'LASD', 'stats-lasd');
-    fetchGitHubStats('GDom3', 'ProgettoGagliottiDifferente', 'stats-oo');
-    fetchGitHubStats('Luigi2103', 'Gemini-Game', 'stats-Gemini_Game');
-
-};
+}
 
 function updateStatsUI(el, data) {
     if (data.pushed_at) {
-        const date = new Date(data.pushed_at).toLocaleDateString('it-IT');
+        const date = new Date(data.pushed_at).toLocaleDateString("it-IT");
         const stars = data.stargazers_count || 0;
-        el.innerText = `Ultimo update: ${date} • ${stars} ⭐`;
+        el.textContent = `Aggiornato ${date} · ${stars} ★`;
+    }
+}
+
+function readCache(cacheKey, cacheTimeKey) {
+    try {
+        const cachedData = localStorage.getItem(cacheKey);
+        const cachedTime = Number(localStorage.getItem(cacheTimeKey));
+        if (!cachedData) return null;
+        return {
+            data: JSON.parse(cachedData),
+            isFresh: Boolean(cachedTime && Date.now() - cachedTime < CACHE_TTL_MS)
+        };
+    } catch {
+        return null;
+    }
+}
+
+function writeCache(cacheKey, cacheTimeKey, data) {
+    try {
+        localStorage.setItem(cacheKey, JSON.stringify(data));
+        localStorage.setItem(cacheTimeKey, Date.now().toString());
+    } catch {
+        // Ignore storage quota or private mode errors
     }
 }
 
@@ -42,46 +76,25 @@ async function fetchGitHubStats(owner, repoName, elementId) {
 
     const cacheKey = `github_stats_${owner}_${repoName}`;
     const cacheTimeKey = `github_stats_time_${owner}_${repoName}`;
-    const cachedData = localStorage.getItem(cacheKey);
-    const cachedTime = localStorage.getItem(cacheTimeKey);
+    const cached = readCache(cacheKey, cacheTimeKey);
 
-    if (cachedData && cachedTime && (Date.now() - cachedTime < 3600000)) {
-        try {
-            updateStatsUI(el, JSON.parse(cachedData));
-            return;
-        } catch (e) {
-            console.warn("Errore parsing cache", e);
-        }
+    if (cached?.isFresh) {
+        updateStatsUI(el, cached.data);
+        return;
     }
 
     try {
         const response = await fetch(`https://api.github.com/repos/${owner}/${repoName}`);
-
-        if (response.status === 403) {
-            if (cachedData) {
-                updateStatsUI(el, JSON.parse(cachedData));
-            } else {
-                el.innerText = "Repository su GitHub";
-            }
-            return;
-        }
-
-        if (!response.ok) throw new Error(`Errore HTTP: ${response.status}`);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
         const data = await response.json();
-
-        localStorage.setItem(cacheKey, JSON.stringify(data));
-        localStorage.setItem(cacheTimeKey, Date.now().toString());
-
+        writeCache(cacheKey, cacheTimeKey, data);
         updateStatsUI(el, data);
-
-    } catch (e) {
-        if (cachedData) {
-            try {
-                updateStatsUI(el, JSON.parse(cachedData));
-            } catch (err) { }
+    } catch {
+        if (cached?.data) {
+            updateStatsUI(el, cached.data);
         } else {
-            el.innerText = "Repository su GitHub";
+            el.textContent = "Repository su GitHub";
         }
     }
 }

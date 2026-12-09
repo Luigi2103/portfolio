@@ -17,205 +17,272 @@
     <meta property="og:description" content="Portfolio accademico e progetti software di Luigi Differente.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://Luigi2103.github.io/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
-    <script type="module" src="script.js" defer></script>
+    <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <nav>
-        <div class="logo">LD</div>
-        <div class="nav-links">
-            <a href="#about">Bio</a>
-            <a href="#exams">Percorso</a>
-            <a href="#projects">Progetti</a>
-            <a href="#contact">Contatti</a>
-            <a href="#certifications">Certificazioni</a>
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a href="#" class="logo">Luigi Differente</a>
+            <div class="nav-links">
+                <a href="#about">Profilo</a>
+                <a href="#projects">Progetti</a>
+                <a href="#exams">Percorso</a>
+                <a href="#certifications">Certificazioni</a>
+                <a href="#contact">Contatti</a>
+            </div>
         </div>
     </nav>
 
-    <header class="hero container">
-        <div class="hero-layout">
-            <div class="hero-text">
-                <h1>Luigi Differente</h1>
-                <p class="subtitle">Studente di Informatica</p>
-                <p class="university">Università degli Studi di Napoli Federico II</p>
+    <main>
+        <header class="hero container">
+            <div class="hero-layout">
+                <div class="hero-text">
+                    <h1>Luigi Differente</h1>
+                    <p class="subtitle">Studente di Informatica · Università Federico II di Napoli</p>
+                    <p class="hero-summary">
+                        Sviluppo software, architetture client-server e sistemi orientati ai servizi.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn-primary">Vedi progetti</a>
+                        <a href="https://github.com/Luigi2103" target="_blank" rel="noopener noreferrer"
+                            class="btn-secondary">GitHub</a>
+                        <a href="https://www.linkedin.com/in/luigi-differente-676853246/" target="_blank"
+                            rel="noopener noreferrer" class="btn-secondary">LinkedIn</a>
+                    </div>
+                </div>
+
+                <div class="hero-photo-css" role="img" aria-label="Foto profilo di Luigi Differente"></div>
             </div>
+        </header>
 
-            <div class="hero-photo-css"></div>
-        </div>
-    </header>
+        <section id="about" class="container">
+            <h2>Profilo</h2>
+            <div class="about-grid">
+                <div class="bio-content">
+                    <p>
+                        Sono nato a Napoli il 21/03/2003 e frequento il corso di laurea in
+                        <strong>Informatica presso l'Università degli Studi di Napoli Federico II</strong>, con focus
+                        su algoritmi, ingegneria del software e programmazione di sistema.
+                    </p>
+                    <p>
+                        Mi sono diplomato come <strong>Perito Tecnico Informatico</strong> presso l'<strong>ITI Augusto
+                            Righi</strong> di Napoli nell'A.S. 2021/2022 con <strong>100/100 e lode</strong>, ottenendo
+                        l'inserimento nell'Albo Nazionale delle Eccellenze gestito dall'<strong>INDIRE</strong>.
+                    </p>
+                </div>
 
-    <section id="about" class="container">
-        <h2>Presentazione</h2>
-        <div class="bio-content">
-            <p>Sono Luigi Differente, nato a Napoli il 21/03/2003.</p>
-            <p>
-                Attualmente frequento il corso di studi in <strong>Informatica presso l'Università Federico II</strong>.
-                Il mio percorso accademico si focalizza sulla costruzione di solide basi algoritmiche e ingegneristiche
-                seguendo il piano di studi ufficiale dell'ateneo.
-            </p>
-            <p>
-                Ho conseguito il diploma di <strong>Perito Tecnico Informatico</strong> presso l'<strong>ITI Augusto
-                    Righi</strong> di Napoli nell'A.S. 2021/2022 con la votazione di <strong>100/100 e lode</strong>.
-                Questo risultato mi ha permesso l'inserimento nell'Albo Nazionale delle Eccellenze gestito
-                dall'<strong>INDIRE</strong>.
-                <br>
-                <a href="https://www.indire.it/eccellenze/" target="_blank" class="indire-link">Verifica Albo Eccellenze
-                    (A.S. 2021/22) →</a>
-            </p>
-        </div>
-    </section>
-    <br>
-    <section id="exams" class="container">
-        <h2>Percorso Accademico</h2>
-        <p class="section-intro">
-            Lo studio presso la Federico II mi ha permesso di approfondire diverse aree delle scienze informatiche. Di
-            seguito i risultati più significativi che riflettono le mie competenze core:
-        </p>
-
-        <div class="exams-grid">
-            <div class="exam-card"><span>Linguaggi di Programmazione: </span><strong>30</strong></div>
-            <div class="exam-card"><span>Laboratorio di Programmazione: </span><strong>30 e lode</strong></div>
-            <div class="exam-card"><span>Elementi di Inf. Teorica: </span><strong>30</strong></div>
-            <div class="exam-card"><span>Basi di Dati: </span><strong>29</strong></div>
-            <div class="exam-card"><span>Sistemi Operativi I: </span><strong>28</strong></div>
-            <div class="exam-card"><span>Object Orientation: </span><strong>28</strong></div>
-            <div class="exam-card"><span>Reti di Calcolatori: </span><strong>27</strong></div>
-            <div class="exam-card"><span>Fisica Generale: </span><strong>30</strong></div>
-        </div>
-    </section>
-    <br>
-
-    <section id="projects" class="container">
-        <h2>Progetti Selezionati</h2>
-
-        <div class="project-block">
-            <div class="project-header">
-                <span class="tag">Software Engineering / SOA</span>
-                <span class="stats" id="stats-ingsw">Syncing GitHub...</span>
+                <aside class="about-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Ateneo</span>
+                        <span class="meta-value">Università Federico II, Napoli</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Diploma</span>
+                        <span class="meta-value">100/100 e lode · ITI A. Righi</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Riconoscimento</span>
+                        <a href="https://www.indire.it/eccellenze/" target="_blank" rel="noopener noreferrer"
+                            class="indire-link">Albo Eccellenze INDIRE (2021/22) →</a>
+                    </div>
+                </aside>
             </div>
-            <h3>Project BugBoard 26</h3>
-            <p>Sistema enterprise per il bug tracking basato su Architettura Orientata ai Servizi (SOA).</p>
-            <div class="project-details">
-                <ul>
-                    <li><strong>Backend:</strong> Spring Boot, JWT Auth, Microservizi per Issue/Commenti.</li>
-                    <li><strong>Frontend:</strong> Interfaccia desktop reattiva in JavaFX.</li>
-                    <li><strong>Cloud:</strong> Infrastruttura ospitata su Microsoft Azure e pronta per Docker.</li>
-                </ul>
-            </div>
-            <a href="https://github.com/Luigi2103/Project-Bugboard26.git" class="btn-git" target="_blank">Visualizza
-                Repository →</a>
-        </div>
+        </section>
 
-        <div class="project-block">
-            <div class="project-header">
-                <span class="tag">C++ / Algorithms</span>
-                <span class="stats" id="stats-lasd">Syncing GitHub...</span>
+        <section id="projects" class="container">
+            <h2>Progetti</h2>
+
+            <div class="projects-list">
+                <article class="project-card">
+                    <div class="project-top">
+                        <div>
+                            <h3>Connect Four</h3>
+                            <p class="project-stack">C · Python · TCP Sockets · Docker Compose</p>
+                        </div>
+                        <div class="project-links">
+                            <span class="stats" id="stats-LSO">GitHub...</span>
+                            <a href="https://github.com/Luigi2103/Connect-Four" class="btn-git" target="_blank"
+                                rel="noopener noreferrer">Repository →</a>
+                        </div>
+                    </div>
+                    <p class="project-lead">
+                        Applicazione distribuita client-server per il gioco del Forza 4 su socket TCP: server
+                        multi-thread in C con gestione lobby, richieste di partecipazione e rivincita, containerizzata
+                        con Docker Compose.
+                    </p>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-top">
+                        <div>
+                            <h3>Project BugBoard 26</h3>
+                            <p class="project-stack">Java · Spring Boot · JavaFX · JWT · Azure · Docker</p>
+                        </div>
+                        <div class="project-links">
+                            <span class="stats" id="stats-ingsw">GitHub...</span>
+                            <a href="https://github.com/Luigi2103/Project-Bugboard26" class="btn-git" target="_blank"
+                                rel="noopener noreferrer">Repository →</a>
+                        </div>
+                    </div>
+                    <p class="project-lead">
+                        Sistema enterprise per il bug tracking basato su Architettura Orientata ai Servizi (SOA), con
+                        microservizi Spring Boot autenticati via JWT, interfaccia desktop JavaFX e deploy su Microsoft
+                        Azure.
+                    </p>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-top">
+                        <div>
+                            <h3>EN?GMA</h3>
+                            <p class="project-stack">Angular · TypeScript · HTML/CSS · Google Generative AI</p>
+                        </div>
+                        <div class="project-links">
+                            <span class="stats" id="stats-Gemini_Game">GitHub...</span>
+                            <a href="https://github.com/Luigi2103/ENIGMA" class="btn-git" target="_blank"
+                                rel="noopener noreferrer">Repository →</a>
+                        </div>
+                    </div>
+                    <p class="project-lead">
+                        Gioco rompicapo ispirato a "4 immagini 1 parola", basato su AI generativa per creare immagini e
+                        suggerimenti testuali per indovinare parole italiane.
+                    </p>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-top">
+                        <div>
+                            <h3>UninaDelivery Management</h3>
+                            <p class="project-stack">Java · Java Swing</p>
+                        </div>
+                        <div class="project-links">
+                            <span class="stats" id="stats-oo">GitHub...</span>
+                            <a href="https://github.com/GDom3/ProgettoGagliottiDifferente" class="btn-git"
+                                target="_blank" rel="noopener noreferrer">Repository →</a>
+                        </div>
+                    </div>
+                    <p class="project-lead">
+                        Sistema gestionale per logistica e spedizione merci sviluppato per l'esame di Object
+                        Orientation: gestione ordini, corrieri, filtraggio temporale, login e reportistica statistica.
+                    </p>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-top">
+                        <div>
+                            <h3>Laboratorio Algoritmi e Strutture Dati</h3>
+                            <p class="project-stack">C++ · Templates (.hpp / .cpp)</p>
+                        </div>
+                        <div class="project-links">
+                            <span class="stats" id="stats-lasd">GitHub...</span>
+                            <a href="https://github.com/Luigi2103/LASD" class="btn-git" target="_blank"
+                                rel="noopener noreferrer">Repository →</a>
+                        </div>
+                    </div>
+                    <p class="project-lead">
+                        Librerie generiche modulari per strutture dati dinamiche: Vector, List e Ordered Set
+                        (Map/Traverse/Fold), oltre a Heap binario implicito e Priority Queue.
+                    </p>
+                </article>
             </div>
-            <h3>Laboratorio Algoritmi e Strutture Dati</h3>
-            <p>Implementazione di librerie generiche modulari (.hpp/.cpp) per la gestione di strutture dati dinamiche.
-            </p>
-            <div class="project-details">
-                <div class="split">
-                    <div><strong>Ex 1:</strong> Vector, List, Ordered Set (Map/Traverse/Fold).</div>
-                    <div><strong>Ex 2:</strong> Heap binario implicito e Priority Queue.</div>
+        </section>
+
+        <section id="exams" class="container">
+            <h2>Percorso Accademico</h2>
+            <p class="section-intro">Principali esami sostenuti presso l'Università Federico II.</p>
+
+            <div class="exams-table">
+                <div class="exam-row">
+                    <span class="exam-name">Laboratorio di Programmazione</span>
+                    <strong class="exam-grade">30 e lode</strong>
+                </div>
+                <div class="exam-row">
+                    <span class="exam-name">Linguaggi di Programmazione</span>
+                    <strong class="exam-grade">30</strong>
+                </div>
+                <div class="exam-row">
+                    <span class="exam-name">Elementi di Informatica Teorica</span>
+                    <strong class="exam-grade">30</strong>
+                </div>
+                <div class="exam-row">
+                    <span class="exam-name">Fisica Generale</span>
+                    <strong class="exam-grade">30</strong>
+                </div>
+                <div class="exam-row">
+                    <span class="exam-name">Basi di Dati</span>
+                    <strong class="exam-grade">29</strong>
+                </div>
+                <div class="exam-row">
+                    <span class="exam-name">Sistemi Operativi I</span>
+                    <strong class="exam-grade">28</strong>
+                </div>
+                <div class="exam-row">
+                    <span class="exam-name">Object Orientation</span>
+                    <strong class="exam-grade">28</strong>
+                </div>
+                <div class="exam-row">
+                    <span class="exam-name">Reti di Calcolatori</span>
+                    <strong class="exam-grade">27</strong>
                 </div>
             </div>
-            <a href="https://github.com/Luigi2103/LASD.git" class="btn-git" target="_blank">Visualizza Repository →</a>
-        </div>
+        </section>
 
-        <div class="project-block">
-            <div class="project-header">
-                <span class="tag">Java / GUI</span>
-                <span class="stats" id="stats-oo">Syncing GitHub...</span>
-            </div>
-            <h3>UninaDelivery Management</h3>
-            <p>Sistema gestionale per la logistica e spedizione merci sviluppato per l'esame di Object Orientation.</p>
-            <div class="project-details">
-                <ul>
-                    <li><strong>Funzioni:</strong> Gestione ordini, corrieri e disponibilità prodotti con filtraggio
-                        temporale.</li>
-                    <li><strong>GUI:</strong> Sviluppato in Java Swing con sistema di Login e reportistica statistica.
-                    </li>
-                </ul>
-            </div>
-            <a href="https://github.com/GDom3/ProgettoGagliottiDifferente.git" class="btn-git"
-                target="_blank">Visualizza Repository →</a>
-        </div>
+        <section id="certifications" class="container">
+            <h2>Certificazioni &amp; Traguardi</h2>
 
-        <div class="project-block">
-            <div class="project-header">
-                <span class="tag">HTML / CSS / JAVASCRIPT / ANGULAR / GOOGLE GENERATIVE AI</span>
-                <span class="stats" id="stats-Gemini_Game">Syncing GitHub...</span>
-            </div>
-            <h3>EN?GMA</h3>
-            <p>Gioco ispirato al celebre 4 immagini 1 parola, usando l'AI generativa per creare gli indovinelli.</p>
-            <div class="project-details">
-                <ul>
-                    <li><strong>Funzioni:</strong> Gioco in stile rompicapo dove i giocatori devono indovinare una
-                        parola italiana basandosi su immagini generate dall'AI e suggerimenti testuali</li>
-                </ul>
-            </div>
-            <a href="https://github.com/Luigi2103/ENIGMA.git" class="btn-git" target="_blank">Visualizza Repository
-                →</a>
-        </div>
+            <div class="cert-grid">
+                <div class="cert-card gold">
+                    <span class="cert-badge robotics">International Finalist</span>
+                    <h3>ZeroRobotics 2021</h3>
+                    <p>Finalista nella competizione di programmazione di satelliti SPHERES sulla Stazione Spaziale
+                        Internazionale (ISS).</p>
+                </div>
 
-    </section>
+                <div class="cert-card">
+                    <span class="cert-badge">Cisco</span>
+                    <h3>CCNA: Introduction to Networks</h3>
+                    <p>Fondamenta di networking, architetture di rete e protocolli di comunicazione.</p>
+                </div>
 
-    <section id="certifications" class="container">
-        <h2>Certificazioni & Traguardi</h2>
-        <p class="section-intro">Durante il mio percorso di studi ho arricchito le mie competenze tecniche attraverso
-            corsi certificati da enti leader del settore e competizioni internazionali:</p>
+                <div class="cert-card">
+                    <span class="cert-badge oracle">Oracle</span>
+                    <h3>Database Foundations</h3>
+                    <p>Progettazione concettuale, logica e fisica di database relazionali con linguaggio SQL.</p>
+                </div>
 
-        <div class="cert-grid">
-            <div class="cert-card">
-                <div class="cert-badge">Cisco</div>
-                <h3>CCNA: Introduction to Networks</h3>
-                <p>Fondamenta di networking, architetture di rete e protocolli di comunicazione.</p>
-                <span class="status-tag"></span>
+                <div class="cert-card">
+                    <span class="cert-badge">Cisco</span>
+                    <h3>Cybersecurity Essentials</h3>
+                    <p>Principi di sicurezza informatica, protezione dei dati e mitigazione delle minacce.</p>
+                </div>
+
+                <div class="cert-card">
+                    <span class="cert-badge">Cisco</span>
+                    <h3>Introduction to IoT</h3>
+                    <p>Analisi delle tecnologie emergenti e interconnessione di dispositivi intelligenti.</p>
+                </div>
             </div>
+        </section>
+    </main>
 
-            <div class="cert-card">
-                <div class="cert-badge oracle">Oracle</div>
-                <h3>Database Foundations</h3>
-                <p>Progettazione concettuale, logica e fisica di database relazionali con linguaggio SQL.</p>
-                <span class="status-tag"></span>
-            </div>
-
-            <div class="cert-card gold">
-                <div class="cert-badge robotics">International Finalist</div>
-                <h3>ZeroRobotics 2021</h3>
-                <p>Finalista nella competizione di programmazione di satelliti SPHERES sulla Stazione Spaziale
-                    Internazionale (ISS).</p>
-                <span class="status-tag"></span>
-            </div>
-
-            <div class="cert-card">
-                <div class="cert-badge">Cisco</div>
-                <h3>Introduction to IoT</h3>
-                <p>Analisi delle tecnologie emergenti e interconnessione di dispositivi intelligenti.</p>
-                <span class="status-tag"></span>
-            </div>
-
-            <div class="cert-card">
-                <div class="cert-badge">Cisco</div>
-                <h3>Cybersecurity Essentials</h3>
-                <p>Principi di sicurezza informatica, protezione dei dati e mitigazione delle minacce.</p>
-                <span class="status-tag"></span>
-            </div>
-        </div>
-    </section>
-    <br>
     <footer id="contact">
-        <div class="container">
-            <div class="social-links">
-                <a href="https://www.linkedin.com/in/luigi-differente-676853246/" target="_blank">LinkedIn</a>
-                <a href="mailto:differenteluigi2003@gmail.com">Email</a>
-                <a href="https://github.com/Luigi2103" target="_blank">GitHub</a>
+        <div class="container footer-inner">
+            <div>
+                <p class="footer-name">Luigi Differente</p>
+                <p class="copyright">© 2026 · Napoli</p>
             </div>
-            <p class="copyright">© 2026 Luigi Differente • Napoli</p>
+            <div class="social-links">
+                <a href="https://github.com/Luigi2103" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/luigi-differente-676853246/" target="_blank"
+                    rel="noopener noreferrer">LinkedIn</a>
+                <a href="mailto:differenteluigi2003@gmail.com">Email</a>
+            </div>
         </div>
     </footer>
 </body>
