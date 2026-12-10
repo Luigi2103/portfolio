@@ -29,12 +29,15 @@
     <nav class="site-nav">
         <div class="nav-inner">
             <a href="#" class="logo">Luigi Differente</a>
-            <div class="nav-links">
-                <a href="#about">Profilo</a>
-                <a href="#projects">Progetti</a>
-                <a href="#exams">Percorso</a>
-                <a href="#certifications">Certificazioni</a>
-                <a href="#contact">Contatti</a>
+            <div class="nav-right">
+                <div class="nav-links">
+                    <a href="#about" data-i18n="nav.about">Profilo</a>
+                    <a href="#personal-projects" data-i18n="nav.projects">Progetti</a>
+                    <a href="#exams" data-i18n="nav.exams">Percorso</a>
+                    <a href="#certifications" data-i18n="nav.certifications">Certificazioni</a>
+                    <a href="#contact" data-i18n="nav.contact">Contatti</a>
+                </div>
+                <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Cambia lingua">EN</button>
             </div>
         </div>
     </nav>
@@ -44,12 +47,10 @@
             <div class="hero-layout">
                 <div class="hero-text">
                     <h1>Luigi Differente</h1>
-                    <p class="subtitle">Studente di Informatica · Università Federico II di Napoli</p>
-                    <p class="hero-summary">
-                        Sviluppo software, architetture client-server e sistemi orientati ai servizi.
-                    </p>
+                    <p class="subtitle" data-i18n="hero.subtitle">Studente di Informatica · Università Federico II di
+                        Napoli</p>
                     <div class="hero-actions">
-                        <a href="#projects" class="btn-primary">Vedi progetti</a>
+                        <a href="#personal-projects" class="btn-primary" data-i18n="hero.cta">Vedi progetti</a>
                         <a href="https://github.com/Luigi2103" target="_blank" rel="noopener noreferrer"
                             class="btn-secondary">GitHub</a>
                         <a href="https://www.linkedin.com/in/luigi-differente-676853246/" target="_blank"
@@ -62,15 +63,15 @@
         </header>
 
         <section id="about" class="container">
-            <h2>Profilo</h2>
+            <h2 data-i18n="about.title">Profilo</h2>
             <div class="about-grid">
                 <div class="bio-content">
-                    <p>
+                    <p data-i18n="about.p1">
                         Sono nato a Napoli il 21/03/2003 e frequento il corso di laurea in
                         <strong>Informatica presso l'Università degli Studi di Napoli Federico II</strong>, con focus
                         su algoritmi, ingegneria del software e programmazione di sistema.
                     </p>
-                    <p>
+                    <p data-i18n="about.p2">
                         Mi sono diplomato come <strong>Perito Tecnico Informatico</strong> presso l'<strong>ITI Augusto
                             Righi</strong> di Napoli nell'A.S. 2021/2022 con <strong>100/100 e lode</strong>, ottenendo
                         l'inserimento nell'Albo Nazionale delle Eccellenze gestito dall'<strong>INDIRE</strong>.
@@ -79,24 +80,51 @@
 
                 <aside class="about-meta">
                     <div class="meta-item">
-                        <span class="meta-label">Ateneo</span>
-                        <span class="meta-value">Università Federico II, Napoli</span>
+                        <span class="meta-label" data-i18n="about.meta.uniLabel">Ateneo</span>
+                        <span class="meta-value" data-i18n="about.meta.uniValue">Università Federico II, Napoli</span>
                     </div>
                     <div class="meta-item">
-                        <span class="meta-label">Diploma</span>
-                        <span class="meta-value">100/100 e lode · ITI A. Righi</span>
+                        <span class="meta-label" data-i18n="about.meta.diplomaLabel">Diploma</span>
+                        <span class="meta-value" data-i18n="about.meta.diplomaValue">100/100 e lode · ITI A.
+                            Righi</span>
                     </div>
                     <div class="meta-item">
-                        <span class="meta-label">Riconoscimento</span>
+                        <span class="meta-label" data-i18n="about.meta.honorLabel">Riconoscimento</span>
                         <a href="https://www.indire.it/eccellenze/" target="_blank" rel="noopener noreferrer"
-                            class="indire-link">Albo Eccellenze INDIRE (2021/22) →</a>
+                            class="indire-link" data-i18n="about.meta.honorLink">Albo Eccellenze INDIRE (2021/22) →</a>
                     </div>
                 </aside>
             </div>
         </section>
 
+        <section id="personal-projects" class="container">
+            <h2 data-i18n="personalProjects.title">Progetti Personali</h2>
+
+            <div class="projects-list">
+                <article class="project-card">
+                    <div class="project-top">
+                        <div>
+                            <h3>AURA — Artificial Understanding &amp; Real-time Awareness</h3>
+                            <p class="project-stack">Local AI · Computer Vision · Assistive Tech</p>
+                        </div>
+                        <div class="project-links">
+                            <span class="status-pill" data-i18n="personalProjects.auraStatus">Early Concept · Privato</span>
+                            <a href="docs/AuraPresentation.pdf" class="btn-git" target="_blank"
+                                rel="noopener noreferrer" data-i18n="personalProjects.auraPdf">Presentazione PDF →</a>
+                        </div>
+                    </div>
+                    <p class="project-lead" data-i18n="personalProjects.auraDesc">
+                        Assistente visivo 100% locale e offline per aiutare persone cieche e ipovedenti a orientarsi
+                        negli ambienti domestici senza inviare video nel cloud. Progettato per affiancare bastone bianco
+                        e cane guida, distinguendo con calma gli ostacoli reali davanti all'utente e rispondendo a
+                        domande vocali sull'ambiente circostante.
+                    </p>
+                </article>
+            </div>
+        </section>
+
         <section id="projects" class="container">
-            <h2>Progetti</h2>
+            <h2 data-i18n="projects.title">Progetti Universitari</h2>
 
             <div class="projects-list">
                 <article class="project-card">
@@ -111,7 +139,7 @@
                                 rel="noopener noreferrer">Repository →</a>
                         </div>
                     </div>
-                    <p class="project-lead">
+                    <p class="project-lead" data-i18n="projects.connectFour">
                         Applicazione distribuita client-server per il gioco del Forza 4 su socket TCP: server
                         multi-thread in C con gestione lobby, richieste di partecipazione e rivincita, containerizzata
                         con Docker Compose.
@@ -130,7 +158,7 @@
                                 rel="noopener noreferrer">Repository →</a>
                         </div>
                     </div>
-                    <p class="project-lead">
+                    <p class="project-lead" data-i18n="projects.bugboard">
                         Sistema enterprise per il bug tracking basato su Architettura Orientata ai Servizi (SOA), con
                         microservizi Spring Boot autenticati via JWT, interfaccia desktop JavaFX e deploy su Microsoft
                         Azure.
@@ -149,7 +177,7 @@
                                 rel="noopener noreferrer">Repository →</a>
                         </div>
                     </div>
-                    <p class="project-lead">
+                    <p class="project-lead" data-i18n="projects.enigma">
                         Gioco rompicapo ispirato a "4 immagini 1 parola", basato su AI generativa per creare immagini e
                         suggerimenti testuali per indovinare parole italiane.
                     </p>
@@ -167,7 +195,7 @@
                                 target="_blank" rel="noopener noreferrer">Repository →</a>
                         </div>
                     </div>
-                    <p class="project-lead">
+                    <p class="project-lead" data-i18n="projects.uninaDelivery">
                         Sistema gestionale per logistica e spedizione merci sviluppato per l'esame di Object
                         Orientation: gestione ordini, corrieri, filtraggio temporale, login e reportistica statistica.
                     </p>
@@ -176,7 +204,7 @@
                 <article class="project-card">
                     <div class="project-top">
                         <div>
-                            <h3>Laboratorio Algoritmi e Strutture Dati</h3>
+                            <h3 data-i18n="projects.lasdTitle">Laboratorio Algoritmi e Strutture Dati</h3>
                             <p class="project-stack">C++ · Templates (.hpp / .cpp)</p>
                         </div>
                         <div class="project-links">
@@ -185,7 +213,7 @@
                                 rel="noopener noreferrer">Repository →</a>
                         </div>
                     </div>
-                    <p class="project-lead">
+                    <p class="project-lead" data-i18n="projects.lasd">
                         Librerie generiche modulari per strutture dati dinamiche: Vector, List e Ordered Set
                         (Map/Traverse/Fold), oltre a Heap binario implicito e Priority Queue.
                     </p>
@@ -194,32 +222,33 @@
         </section>
 
         <section id="exams" class="container">
-            <h2>Percorso Accademico</h2>
-            <p class="section-intro">Principali esami sostenuti presso l'Università Federico II.</p>
+            <h2 data-i18n="exams.title">Percorso Accademico</h2>
+            <p class="section-intro" data-i18n="exams.intro">Principali esami sostenuti presso l'Università Federico II.
+            </p>
 
             <div class="exams-table">
                 <div class="exam-row">
-                    <span class="exam-name">Laboratorio di Programmazione</span>
-                    <strong class="exam-grade">30 e lode</strong>
+                    <span class="exam-name" data-i18n="exams.labProg">Laboratorio di Programmazione</span>
+                    <strong class="exam-grade" data-i18n="exams.cumLaude">30 e lode</strong>
                 </div>
                 <div class="exam-row">
-                    <span class="exam-name">Linguaggi di Programmazione</span>
+                    <span class="exam-name" data-i18n="exams.progLang">Linguaggi di Programmazione</span>
                     <strong class="exam-grade">30</strong>
                 </div>
                 <div class="exam-row">
-                    <span class="exam-name">Elementi di Informatica Teorica</span>
+                    <span class="exam-name" data-i18n="exams.theory">Elementi di Informatica Teorica</span>
                     <strong class="exam-grade">30</strong>
                 </div>
                 <div class="exam-row">
-                    <span class="exam-name">Fisica Generale</span>
+                    <span class="exam-name" data-i18n="exams.physics">Fisica Generale</span>
                     <strong class="exam-grade">30</strong>
                 </div>
                 <div class="exam-row">
-                    <span class="exam-name">Basi di Dati</span>
+                    <span class="exam-name" data-i18n="exams.databases">Basi di Dati</span>
                     <strong class="exam-grade">29</strong>
                 </div>
                 <div class="exam-row">
-                    <span class="exam-name">Sistemi Operativi I</span>
+                    <span class="exam-name" data-i18n="exams.os">Sistemi Operativi I</span>
                     <strong class="exam-grade">28</strong>
                 </div>
                 <div class="exam-row">
@@ -227,45 +256,50 @@
                     <strong class="exam-grade">28</strong>
                 </div>
                 <div class="exam-row">
-                    <span class="exam-name">Reti di Calcolatori</span>
+                    <span class="exam-name" data-i18n="exams.networks">Reti di Calcolatori</span>
                     <strong class="exam-grade">27</strong>
                 </div>
             </div>
         </section>
 
         <section id="certifications" class="container">
-            <h2>Certificazioni &amp; Traguardi</h2>
+            <h2 data-i18n="certs.title">Certificazioni &amp; Traguardi</h2>
 
             <div class="cert-grid">
                 <div class="cert-card gold">
                     <span class="cert-badge robotics">International Finalist</span>
                     <h3>ZeroRobotics 2021</h3>
-                    <p>Finalista nella competizione di programmazione di satelliti SPHERES sulla Stazione Spaziale
+                    <p data-i18n="certs.zeroRobotics">Finalista nella competizione di programmazione di satelliti
+                        SPHERES sulla Stazione Spaziale
                         Internazionale (ISS).</p>
                 </div>
 
                 <div class="cert-card">
                     <span class="cert-badge">Cisco</span>
                     <h3>CCNA: Introduction to Networks</h3>
-                    <p>Fondamenta di networking, architetture di rete e protocolli di comunicazione.</p>
+                    <p data-i18n="certs.ccna">Fondamenta di networking, architetture di rete e protocolli di
+                        comunicazione.</p>
                 </div>
 
                 <div class="cert-card">
                     <span class="cert-badge oracle">Oracle</span>
                     <h3>Database Foundations</h3>
-                    <p>Progettazione concettuale, logica e fisica di database relazionali con linguaggio SQL.</p>
+                    <p data-i18n="certs.oracle">Progettazione concettuale, logica e fisica di database relazionali con
+                        linguaggio SQL.</p>
                 </div>
 
                 <div class="cert-card">
                     <span class="cert-badge">Cisco</span>
                     <h3>Cybersecurity Essentials</h3>
-                    <p>Principi di sicurezza informatica, protezione dei dati e mitigazione delle minacce.</p>
+                    <p data-i18n="certs.cyber">Principi di sicurezza informatica, protezione dei dati e mitigazione
+                        delle minacce.</p>
                 </div>
 
                 <div class="cert-card">
                     <span class="cert-badge">Cisco</span>
                     <h3>Introduction to IoT</h3>
-                    <p>Analisi delle tecnologie emergenti e interconnessione di dispositivi intelligenti.</p>
+                    <p data-i18n="certs.iot">Analisi delle tecnologie emergenti e interconnessione di dispositivi
+                        intelligenti.</p>
                 </div>
             </div>
         </section>
@@ -275,7 +309,7 @@
         <div class="container footer-inner">
             <div>
                 <p class="footer-name">Luigi Differente</p>
-                <p class="copyright">© 2026 · Napoli</p>
+                <p class="copyright" data-i18n="footer.copy">© 2026 · Napoli</p>
             </div>
             <div class="social-links">
                 <a href="https://github.com/Luigi2103" target="_blank" rel="noopener noreferrer">GitHub</a>
